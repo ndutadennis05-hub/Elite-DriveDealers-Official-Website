@@ -1,0 +1,1831 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Elite DriveDealer | Premium & Second Hand Cars Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        /* ========== All existing styles from previous working version ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+
+            body.dark-mode {
+                background: #121212;
+                color: #f1f5f9;
+            }
+                /* Dark mode overrides for elements using variables */
+                body.dark-mode .navbar {
+                    background: #1e1e2f;
+                }
+
+                body.dark-mode .car-card, body.dark-mode .testimonial, body.dark-mode .faq-item, body.dark-mode .form-container,
+                body.dark-mode .modal-content, body.dark-mode .client-inbox-modal {
+                    background: #1e1e2f;
+                    color: #f1f5f9;
+                }
+
+                body.dark-mode .filter-bar {
+                    background: #2d2d3a;
+                }
+
+                    body.dark-mode .filter-bar input, body.dark-mode .filter-bar select,
+                    body.dark-mode .form-container input, body.dark-mode .form-container select, body.dark-mode .form-container textarea,
+                    body.dark-mode .admin-section input, body.dark-mode .admin-section select, body.dark-mode .admin-section textarea {
+                        background: #2d2d3a;
+                        color: white;
+                        border-color: #3e3e4a;
+                    }
+
+                body.dark-mode footer {
+                    background: #0f0f1a;
+                    color: #64748b;
+                }
+
+                body.dark-mode .admin-panel {
+                    background: linear-gradient(135deg, #0f3a12 0%, #1b4d1f 100%);
+                }
+
+                body.dark-mode .admin-item {
+                    background: rgba(255,255,255,0.1);
+                }
+
+                body.dark-mode .hero::before {
+                    background: rgba(0,0,0,0.7);
+                }
+
+                body.dark-mode .hero-content {
+                    text-shadow: 2px 2px 8px black;
+                }
+        /* Add more dark mode overrides as needed */
+
+        .navbar {
+            background: #0a0c10;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .logo h2 {
+            color: #facc15;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: white;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+            .nav-links a {
+                color: #e2e8f0;
+                text-decoration: none;
+                font-weight: 600;
+                transition: 0.2s;
+                cursor: pointer;
+            }
+
+                .nav-links a:hover, .nav-links a.active {
+                    color: #facc15;
+                }
+
+        .page {
+            display: none;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        .btn-primary {
+            background: #facc15;
+            color: #0f172a;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+            .btn-primary:hover {
+                background: #eab308;
+                transform: scale(1.02);
+            }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #facc15;
+            color: #facc15;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .hero {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1600&auto=format') center/cover no-repeat;
+            background-size: cover;
+        }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 1;
+            }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 5rem 2rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+                font-weight: 800;
+            }
+
+            .hero-content p {
+                font-size: 1.3rem;
+                margin-bottom: 1.8rem;
+            }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            position: relative;
+        }
+
+            .car-card.sold-car {
+                opacity: 0.7;
+                background: #fecaca;
+                border: 2px solid #dc2626;
+            }
+
+        .sold-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc2626;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .car-info {
+            padding: 1.2rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #facc15;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 48px;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+            .filter-bar input, .filter-bar select {
+                padding: 0.7rem;
+                border-radius: 30px;
+                border: 1px solid #cbd5e1;
+                background: white;
+                flex: 1;
+            }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 90%;
+            width: 800px;
+            border-radius: 32px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gallery-main {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .gallery-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+            .gallery-thumb.active {
+                border-color: #facc15;
+            }
+
+        /* Social Floating Container with added language and dark mode buttons */
+        .social-float-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1100;
+        }
+
+        .social-float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            font-size: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            color: white;
+            display: block;
+            cursor: pointer;
+        }
+
+            .social-float-btn:hover {
+                transform: scale(1.08);
+            }
+
+        .whatsapp-btn {
+            background: #25D366;
+        }
+
+        .facebook-btn {
+            background: #1877F2;
+        }
+
+        .email-btn {
+            background: #EA4335;
+        }
+
+        .inbox-btn {
+            background: #8b5cf6;
+        }
+
+        .call-btn {
+            background: #10b981;
+        }
+
+        .language-btn, .darkmode-btn {
+            background: #facc15;
+            color: #0a0c10;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .darkmode-btn {
+            background: #1e293b;
+            color: #facc15;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 24px;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            background: #0a0c10;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #facc15;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: #0f172a;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+            .form-container input, .form-container select, .form-container textarea {
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border-radius: 40px;
+                border: 1px solid #cbd5e1;
+            }
+
+            .form-container textarea {
+                border-radius: 20px;
+            }
+
+        .admin-login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-login-box {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border-top: 5px solid #facc15;
+        }
+
+            .admin-login-box h2 {
+                color: #0a0c10;
+                margin-bottom: 1rem;
+            }
+
+            .admin-login-box input {
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                border: 1px solid #cbd5e1;
+                border-radius: 40px;
+            }
+
+            .admin-login-box button {
+                background: #facc15;
+                color: #0a0c10;
+                padding: 12px;
+                border: none;
+                border-radius: 40px;
+                width: 100%;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+        .admin-panel {
+            margin-top: 3rem;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            border-radius: 28px;
+            padding: 1.8rem;
+            border: 2px solid #facc15;
+            display: none;
+            color: white;
+        }
+
+            .admin-panel.active-admin {
+                display: block;
+            }
+
+            .admin-panel h3 {
+                color: #facc15;
+                margin-bottom: 1rem;
+            }
+
+        .admin-section {
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(0,0,0,0.4);
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+            .section-header i {
+                transition: transform 0.3s;
+            }
+
+            .section-header.open i {
+                transform: rotate(180deg);
+            }
+
+        .section-content {
+            display: none;
+            padding: 1.2rem;
+        }
+
+            .section-content.show {
+                display: block;
+            }
+
+        .admin-section input, .admin-section select, .admin-section textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 40px;
+            border: none;
+            background: white;
+            color: #0a0c10;
+        }
+
+        .admin-section .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .image-upload-area {
+            background: rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .multi-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .preview-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .preview-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #facc15;
+        }
+
+        .delete-preview {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc2626;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-admin {
+            background: #facc15;
+            color: #0a0c10;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .admin-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .admin-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .success-toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #facc15;
+            color: #0a0c10;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1300;
+            font-weight: bold;
+            animation: fadeOut 3s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .client-inbox-modal {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            width: 420px;
+            max-width: 90vw;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 1100;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .client-inbox-header {
+            background: #8b5cf6;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .client-inbox-body {
+            padding: 15px;
+            max-height: 550px;
+            overflow-y: auto;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: #e5e7eb;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .tab-btn.active {
+                background: #8b5cf6;
+                color: white;
+            }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active-tab {
+                display: block;
+            }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .client-inbox-modal {
+                width: 340px;
+                right: 20px;
+                bottom: 100px;
+            }
+
+            .social-float-btn {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Social Container with Language and Dark Mode buttons -->
+    <div class="social-float-container">
+        <div class="social-float-btn inbox-btn" id="openInboxBtn"><i class="fas fa-comment-dots"></i></div>
+        <div class="social-float-btn language-btn" id="languageToggle">🌍 EN</div>
+        <div class="social-float-btn darkmode-btn" id="darkModeToggle"><i class="fas fa-moon"></i></div>
+        <a href="tel:+254742525695" class="social-float-btn call-btn"><i class="fas fa-phone-alt"></i></a>
+        <a href="https://wa.me/254742525695" target="_blank" class="social-float-btn whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://m.me/61576350609434" target="_blank" class="social-float-btn facebook-btn"><i class="fab fa-facebook-messenger"></i></a>
+        <a href="mailto:elitedrivedealers@gmail.com" class="social-float-btn email-btn"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <div id="clientInboxModal" class="client-inbox-modal">
+        <div class="client-inbox-header"><span><i class="fas fa-inbox"></i> <span data-i18n="messages">Messages</span></span><span id="closeInboxBtn" style="cursor:pointer;">&times;</span></div>
+        <div class="client-inbox-body">
+            <div class="tab-buttons"><button class="tab-btn active" data-tab="send"><span data-i18n="send">📤 Send Message</span></button><button class="tab-btn" data-tab="view"><span data-i18n="view">📥 View My Messages</span></button></div>
+            <div id="sendTab" class="tab-content active-tab"><form id="clientMessageForm"><input type="text" id="clientName" placeholder="Your Name" required><input type="email" id="clientEmail" placeholder="Your Email" required><input type="tel" id="clientPhone" placeholder="Your Phone" required><textarea id="clientMessage" rows="3" placeholder="Your message..."></textarea><button type="submit" class="btn-primary"><span data-i18n="send_btn">Send</span></button></form></div>
+            <div id="viewTab" class="tab-content"><input type="email" id="inboxEmailInput" placeholder="Your Email"><button id="loadMyMessagesBtn" class="btn-primary"><span data-i18n="load">Load My Messages</span></button><div id="clientMessagesList"></div></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo"><h2>ELITE <span>DriveDealer</span></h2></div>
+        <ul class="nav-links">
+            <li><a data-page="home" class="nav-link active" data-i18n="nav_home">Home</a></li>
+            <li><a data-page="premium" class="nav-link" data-i18n="nav_premium">Premium Cars</a></li>
+            <li><a data-page="secondhand" class="nav-link" data-i18n="nav_secondhand">Second Hand Cars</a></li>
+            <li><a data-page="appointment" class="nav-link" data-i18n="nav_appointment">Book Appointment</a></li>
+            <li><a data-page="sell" class="nav-link" data-i18n="nav_sell">Sell Your Car</a></li>
+            <li><a data-page="financing" class="nav-link" data-i18n="nav_financing">Financing</a></li>
+            <li><a data-page="faq" class="nav-link" data-i18n="nav_faq">FAQ</a></li>
+            <li><a data-page="contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active-page">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 id="heroTitle">Drive Your Dream, The Elite Way</h1>
+                <p id="heroSubtitle">Premium pre-owned cars in Kenya with warranty & trust</p>
+                <button id="searchInventoryBtnHero" class="btn-primary"><i class="fas fa-search"></i> <span data-i18n="browse_cars">Browse Cars</span></button>
+            </div>
+        </div>
+        <h2><i class="fas fa-star"></i> <span data-i18n="featured_cars">Featured Premium Cars</span></h2><div id="featured-cars-container" class="car-grid"></div>
+        <div style="margin-top:3rem;"><h2><span data-i18n="customer_reviews">Customer Reviews</span></h2><div id="reviewsContainer" class="testimonial-grid"></div><button id="addReviewBtn" class="btn-outline"><span data-i18n="write_review">Write Review</span></button></div>
+        <div style="margin-top:3rem; background:white; border-radius:28px; padding:2rem; box-shadow:0 2px 8px rgba(0,0,0,0.05);"><h2><span data-i18n="financing_calculator">Financing Calculator</span></h2><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem;"><input type="number" id="financePrice" placeholder="Car Price"><input type="number" id="financeDown" placeholder="Down Payment"><input type="number" id="financeMonths" placeholder="Months" value="36"><button id="calculateFinance" class="btn-primary"><span data-i18n="calculate">Calculate</span></button></div><p id="financeResult" style="margin-top:1rem; font-weight:bold;"></p></div>
+        <div style="margin-top:3rem; background:#fef3c7; border-radius:28px; padding:2rem; text-align:center;"><h3><span data-i18n="get_deals">Get Latest Deals</span></h3><form id="newsletterForm" style="display:flex; gap:1rem;"><input type="email" id="newsletterEmail" placeholder="Your Email" required><button type="submit" class="btn-primary"><span data-i18n="subscribe">Subscribe</span></button></form></div>
+    </div>
+
+    <!-- PREMIUM CARS PAGE -->
+    <div id="premium-page" class="page">
+        <h2><span data-i18n="our_premium">Our Premium Cars</span></h2>
+        <div class="filter-bar">
+            <input type="text" id="filterBrand" placeholder="Brand">
+            <input type="number" id="filterMileage" placeholder="Max Mileage">
+            <input type="number" id="filterYear" placeholder="Min Year">
+            <button id="applyFilters" class="btn-primary"><span data-i18n="filter">Filter</span></button>
+            <button id="resetFilters" class="btn-outline"><span data-i18n="reset">Reset</span></button>
+            <button id="openAdminLoginBtn" class="btn-outline"><span data-i18n="admin_login">Admin Login</span></button>
+        </div>
+        <div id="inventory-cars" class="car-grid"></div>
+
+        <!-- ADMIN PANEL (GREEN BACKGROUND) -->
+        <div id="adminPanel" class="admin-panel">
+            <h3><i class="fas fa-crown"></i> <span data-i18n="admin_dashboard">ADMIN DASHBOARD</span></h3>
+            <button id="adminLogoutBtn" class="btn-admin btn-danger" style="margin-bottom: 1rem;"><span data-i18n="logout">Logout</span></button>
+
+            <!-- 1. Manage Cars -->
+            <div class="admin-section">
+                <div class="section-header" data-section="manageCars">
+                    <span><i class="fas fa-car"></i> <span data-i18n="manage_cars">1. Manage Cars (Premium & Second Hand)</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="manageCarsContent" class="section-content">
+                    <div class="admin-section" style="background:rgba(0,0,0,0.2); margin-bottom:1rem;">
+                        <h4 style="color:#facc15;"><span data-i18n="premium_cars_label">🚗 Premium Cars</span></h4>
+                        <div class="image-upload-area">
+                            <label><span data-i18n="upload_images_label">Upload Car Images (1-15 photos, click X to remove):</span></label>
+                            <input type="file" id="premImageFiles" accept="image/*" multiple>
+                            <div id="premMultiPreview" class="multi-preview"></div>
+                            <input type="hidden" id="premImagesData">
+                        </div>
+                        <div class="form-row"><input type="text" id="premBrand" placeholder="Brand"><input type="text" id="premModel" placeholder="Model"></div>
+                        <div class="form-row"><input type="number" id="premYear" placeholder="Year"><input type="number" id="premMileage" placeholder="Mileage"><input type="number" id="premPrice" placeholder="Price (KES)"></div>
+                        <textarea id="premDescription" rows="2" placeholder="Description"></textarea>
+                        <select id="premFeatured"><option value="no">Regular</option><option value="yes">⭐ Featured</option></select>
+                        <select id="premStatus"><option value="available">Available</option><option value="sold">Sold</option></select>
+                        <button id="addPremiumBtn" class="btn-admin"><span data-i18n="add_premium">Add Premium Car</span></button>
+                        <div class="admin-list" id="premiumCarsList"></div>
+                    </div>
+                    <div class="admin-section" style="background:rgba(0,0,0,0.2);">
+                        <h4 style="color:#facc15;"><span data-i18n="secondhand_cars_label">🔄 Second Hand Cars</span></h4>
+                        <div class="image-upload-area">
+                            <label><span data-i18n="upload_images_label">Upload Car Images (1-15 photos):</span></label>
+                            <input type="file" id="secImageFiles" accept="image/*" multiple>
+                            <div id="secMultiPreview" class="multi-preview"></div>
+                            <input type="hidden" id="secImagesData">
+                        </div>
+                        <div class="form-row"><input type="text" id="secBrand" placeholder="Brand"><input type="text" id="secModel" placeholder="Model"></div>
+                        <div class="form-row"><input type="number" id="secYear" placeholder="Year"><input type="number" id="secMileage" placeholder="Mileage"><input type="number" id="secPrice" placeholder="Price (KES)"></div>
+                        <textarea id="secDescription" rows="2" placeholder="Description"></textarea>
+                        <button id="addSecondBtn" class="btn-admin"><span data-i18n="add_second">Add Second Hand Car</span></button>
+                        <div class="admin-list" id="secondHandCarsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Client Messages & Replies -->
+            <div class="admin-section">
+                <div class="section-header" data-section="messages">
+                    <span><i class="fas fa-comments"></i> <span data-i18n="client_messages">2. Client Messages & Replies</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="messagesContent" class="section-content">
+                    <div id="adminMessagesList" class="admin-list"></div>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <input type="text" id="replyMsgId" placeholder="Msg ID" style="width:100px;">
+                        <textarea id="replyText" rows="2" placeholder="Type reply..." style="flex:1;"></textarea>
+                        <button id="sendReplyBtn" class="btn-admin"><span data-i18n="send_reply">Send Reply</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Sell Car Leads -->
+            <div class="admin-section">
+                <div class="section-header" data-section="sellLeads">
+                    <span><i class="fas fa-tag"></i> <span data-i18n="sell_leads">3. Sell Car Leads</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="sellLeadsContent" class="section-content">
+                    <div id="adminSellList" class="admin-list"></div>
+                </div>
+            </div>
+
+            <!-- 4. Payment Transactions -->
+            <div class="admin-section">
+                <div class="section-header" data-section="transactions">
+                    <span><i class="fas fa-credit-card"></i> <span data-i18n="transactions">4. Payment Transactions</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="transactionsContent" class="section-content">
+                    <div id="adminTransactionsList" class="admin-list"></div>
+                </div>
+            </div>
+
+            <!-- 5. Newsletter Subscribers -->
+            <div class="admin-section">
+                <div class="section-header" data-section="newsletter">
+                    <span><i class="fas fa-envelope"></i> <span data-i18n="newsletter">5. Newsletter Subscribers</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="newsletterContent" class="section-content">
+                    <div id="adminNewsletterList" class="admin-list"></div>
+                </div>
+            </div>
+
+            <!-- 6. Customer Reviews -->
+            <div class="admin-section">
+                <div class="section-header" data-section="reviews">
+                    <span><i class="fas fa-star"></i> <span data-i18n="reviews">6. Customer Reviews</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="reviewsContent" class="section-content">
+                    <div id="adminReviewsList" class="admin-list"></div>
+                </div>
+            </div>
+
+            <!-- 7. Appointments Booked -->
+            <div class="admin-section">
+                <div class="section-header" data-section="appointments">
+                    <span><i class="fas fa-calendar-check"></i> <span data-i18n="appointments">7. Appointments Booked</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="appointmentsContent" class="section-content">
+                    <div id="adminAppointmentsList" class="admin-list"></div>
+                </div>
+            </div>
+
+            <!-- 8. Website Manager -->
+            <div class="admin-section">
+                <div class="section-header" data-section="websiteManager">
+                    <span><i class="fas fa-globe"></i> <span data-i18n="website_manager">8. Website Manager</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="websiteManagerContent" class="section-content">
+                    <h4><span data-i18n="homepage_hero">Homepage Hero</span></h4>
+                    <input type="text" id="websiteHeroTitle" placeholder="Hero Title">
+                    <input type="text" id="websiteHeroSubtitle" placeholder="Hero Subtitle">
+                    <h4><span data-i18n="contact_info">Contact Info</span></h4>
+                    <input type="text" id="websitePhone" placeholder="Phone Number">
+                    <input type="text" id="websiteWhatsapp" placeholder="WhatsApp Number">
+                    <input type="email" id="websiteEmail" placeholder="Email Address">
+                    <input type="text" id="websiteAddress" placeholder="Address">
+                    <h4><span data-i18n="social_links">Social Links</span></h4>
+                    <input type="text" id="websiteFacebook" placeholder="Facebook Messenger Link (m.me/...)">
+                    <h4><span data-i18n="faq_items">FAQ Items (one per line: Question|Answer)</span></h4>
+                    <textarea id="websiteFaqItems" rows="5" placeholder="Example: Do you offer financing?|Yes, we have flexible financing options."></textarea>
+                    <button id="saveWebsiteSettings" class="btn-admin"><span data-i18n="save_settings">Save Website Settings</span></button>
+                </div>
+            </div>
+
+            <!-- 9. Financing Applications -->
+            <div class="admin-section">
+                <div class="section-header" data-section="financingApps">
+                    <span><i class="fas fa-hand-holding-usd"></i> <span data-i18n="financing_apps">9. Financing Applications</span></span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div id="financingAppsContent" class="section-content">
+                    <div id="adminFinancingList" class="admin-list"></div>
+                </div>
+            </div>
+
+            <button id="exportDataBtn" class="btn-admin" style="margin-top:1rem;"><i class="fas fa-download"></i> <span data-i18n="export_data">Export All Data (CSV)</span></button>
+        </div>
+    </div>
+
+    <!-- SECOND HAND CARS PAGE -->
+    <div id="secondhand-page" class="page">
+        <h2><i class="fas fa-hand-holding-usd"></i> <span data-i18n="second_hand_title">Second Hand Cars</span></h2>
+        <div class="filter-bar">
+            <input type="text" id="filterSecondBrand" placeholder="Brand">
+            <button id="filterSecondBtn" class="btn-primary"><span data-i18n="filter">Filter</span></button>
+            <button id="resetSecondBtn" class="btn-outline"><span data-i18n="reset">Reset</span></button>
+        </div>
+        <div id="secondHandCarsContainer" class="car-grid"></div>
+    </div>
+
+    <!-- BOOK APPOINTMENT PAGE -->
+    <div id="appointment-page" class="page">
+        <h2><i class="fas fa-calendar-check"></i> <span data-i18n="book_appointment">Book a Car Viewing Appointment</span></h2>
+        <div class="form-container">
+            <form id="appointmentForm">
+                <select id="appointmentCarId" required><option value=""><span data-i18n="select_car">Select a Car</span></option></select>
+                <input type="text" id="appointmentName" placeholder="Your Full Name" required>
+                <input type="tel" id="appointmentPhone" placeholder="Your Phone Number" required>
+                <input type="email" id="appointmentEmail" placeholder="Your Email Address" required>
+                <input type="text" id="appointmentDateTime" placeholder="Preferred Date & Time" required>
+                <textarea id="appointmentMessage" rows="3" placeholder="Additional message or questions (optional)"></textarea>
+                <button type="submit" class="btn-primary"><span data-i18n="submit_appointment">Submit Appointment Request</span></button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #64748b;"><span data-i18n="appointment_note">We will confirm your appointment via WhatsApp or phone call within 2 hours.</span></p>
+        </div>
+    </div>
+
+    <!-- SELL YOUR CAR PAGE -->
+    <div id="sell-page" class="page">
+        <h2><span data-i18n="sell_car_title">Sell Your Car</span></h2>
+        <div class="form-container">
+            <form id="sellCarForm">
+                <input type="text" id="sellName" placeholder="Full Name" required>
+                <input type="tel" id="sellPhone" placeholder="Phone Number" required>
+                <input type="text" id="sellNationalId" placeholder="National ID Number" required>
+                <input type="email" id="sellEmail" placeholder="Email Address" required>
+                <select id="sellBrand" required><option value="">Select Brand</option><option>Toyota</option><option>Subaru</option><option>Mercedes</option><option>BMW</option><option>Honda</option><option>Nissan</option><option>Audi</option><option>Volkswagen</option><option>Mazda</option><option>Range Rover</option><option>Ford</option><option>Other</option></select>
+                <input type="text" id="sellModel" placeholder="Model" required>
+                <select id="sellYear" required><option value="">Select Year</option>
+                <script>for (let y = 2026; y >= 2000; y--) document.write(`<option>${y}</option>`);</script></select>
+                <select id="sellMileage" required><option value="">Select Mileage Range</option><option>0-20,000 km</option><option>20,001-50,000 km</option><option>50,001-80,000 km</option><option>80,001-120,000 km</option><option>120,001+ km</option></select>
+                <select id="sellCondition" required><option value="">Select Condition</option><option>Excellent</option><option>Very Good</option><option>Good</option><option>Fair</option></select>
+                <div style="margin: 1rem 0;"><label><span data-i18n="upload_car_photos">Upload Car Photos (1-15 images):</span></label><input type="file" id="sellCarImages" accept="image/*" multiple><div id="sellCarMultiPreview" class="multi-preview"></div></div>
+                <div style="margin: 1rem 0;"><label><span data-i18n="upload_id_photos">Upload National ID Photos (1-15 images):</span></label><input type="file" id="sellIdImages" accept="image/*" multiple><div id="sellIdMultiPreview" class="multi-preview"></div></div>
+                <div style="margin: 1rem 0;"><label><span data-i18n="upload_passport_photos">Upload Your Passport Photos (1-15 images):</span></label><input type="file" id="sellPassportImages" accept="image/*" multiple><div id="sellPassportMultiPreview" class="multi-preview"></div></div>
+                <button type="submit" class="btn-primary"><span data-i18n="submit_valuation">Submit Valuation Request</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FINANCING PAGE -->
+    <div id="financing-page" class="page">
+        <h2><i class="fas fa-hand-holding-usd"></i> <span data-i18n="financing_title">Car Financing Application</span></h2>
+        <div class="form-container">
+            <form id="financingForm">
+                <input type="text" id="finName" placeholder="Full Name" required>
+                <input type="tel" id="finPhone" placeholder="Phone Number" required>
+                <input type="email" id="finEmail" placeholder="Email Address" required>
+                <input type="text" id="finIdNumber" placeholder="National ID Number" required>
+                <div style="margin: 1rem 0;">
+                    <label><span data-i18n="upload_id_photo">Upload ID Photo (Front side):</span></label>
+                    <input type="file" id="finIdPhoto" accept="image/*" required>
+                    <div id="finIdPhotoPreview" class="image-preview" style="display:none; margin-top:10px;"><img id="finIdPreviewImg" style="max-width:150px; border-radius:12px;"></div>
+                </div>
+                <select id="finCarId" required>
+                    <option value=""><span data-i18n="select_car_finance">Select Car You Want to Finance</span></option>
+                </select>
+                <input type="number" id="finLoanAmount" placeholder="Loan Amount Requested (KES)" required>
+                <select id="finEmployment" required>
+                    <option value=""><span data-i18n="employment_status">Employment Status</span></option>
+                    <option>Employed</option>
+                    <option>Self-Employed</option>
+                    <option>Business Owner</option>
+                    <option>Unemployed</option>
+                </select>
+                <input type="number" id="finMonthlyIncome" placeholder="Monthly Income (KES)" required>
+                <textarea id="finAdditionalInfo" rows="2" placeholder="Additional information (optional)"></textarea>
+                <button type="submit" class="btn-primary"><span data-i18n="submit_financing">Submit Financing Application</span></button>
+            </form>
+            <p style="margin-top:1rem; font-size:0.9rem; color:#64748b;"><span data-i18n="financing_note">Our team will review your application and contact you within 24 hours.</span></p>
+        </div>
+    </div>
+
+    <!-- FAQ PAGE -->
+    <div id="faq-page" class="page">
+        <h2><i class="fas fa-question-circle"></i> <span data-i18n="faq_title">Frequently Asked Questions</span></h2>
+        <div id="faqContainer"></div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page">
+        <h2><span data-i18n="contact_us">Contact Us</span></h2>
+        <div id="contactInfoContainer">
+            <p><i class="fas fa-phone-alt"></i> <span data-i18n="call">Call:</span> <strong id="contactPhone">+254  742 525695</strong></p>
+            <p><i class="fab fa-whatsapp"></i> <span data-i18n="whatsapp">WhatsApp:</span> <strong id="contactWhatsapp">+254  742 525695</strong></p>
+            <p><i class="fas fa-envelope"></i> <span data-i18n="email">Email:</span> <strong id="contactEmail">elitedrivedealers@gmail.com</strong></p>
+            <p><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">Address:</span> <strong id="contactAddress">Kiambu Road, Fourways, Kiambu, Kenya</strong></p>
+            <button id="getDirectionsBtn" class="btn-primary"><span data-i18n="get_directions">Get Directions</span></button>
+        </div>
+        <iframe width="100%" height="300" style="border-radius:24px; margin-top:1rem;" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Kiambu+Road+Fourways+Kiambu+Kenya&zoom=14"></iframe>
+    </div>
+
+    <!-- Modals -->
+    <div id="appointmentModal" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h3><span data-i18n="schedule_test_drive">Schedule Test Drive</span></h3><p id="modalCarTitle"></p><form id="bookingForm"><input type="text" id="custName" placeholder="Full Name" required><input type="tel" id="custPhone" placeholder="Phone" required><input type="text" id="datetimePicker" placeholder="Date & Time" required><button type="submit" class="btn-primary"><span data-i18n="confirm_test_drive">Confirm Test Drive</span></button></form></div></div>
+    <div id="paymentModal" class="modal"><div class="modal-content"><span class="close-payment">&times;</span><h3><span data-i18n="mpesa_payment">M-PESA Payment</span></h3><p id="paymentCarTitle"></p><p id="paymentAmount"></p><form id="paymentForm"><input type="text" id="payName" placeholder="Full Name" required><input type="tel" id="payPhone" placeholder="2547xxxxxxxx" required><button type="submit" class="btn-primary"><span data-i18n="pay_now">Pay Now</span></button></form></div></div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content" style="max-width: 90%; width: 800px;">
+            <span class="close-modal">&times;</span>
+            <div class="gallery-container">
+                <img id="galleryMainImg" class="gallery-main" src="">
+                <div id="galleryThumbs" class="gallery-thumbs"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>© 2025 Elite DriveDealer Kenya | Kiambu Road, Fourways, Kiambu</p></footer>
+
+    <script>
+        // ============ LANGUAGE TRANSLATIONS ============
+        const translations = {
+            en: {
+                nav_home: "Home", nav_premium: "Premium Cars", nav_secondhand: "Second Hand Cars", nav_appointment: "Book Appointment", nav_sell: "Sell Your Car", nav_faq: "FAQ", nav_contact: "Contact", nav_financing: "Financing",
+                browse_cars: "Browse Cars", featured_cars: "Featured Premium Cars", customer_reviews: "Customer Reviews", write_review: "Write Review", financing_calculator: "Financing Calculator", calculate: "Calculate", get_deals: "Get Latest Deals", subscribe: "Subscribe",
+                filter: "Filter", reset: "Reset", admin_login: "Admin Login", test_drive_btn: "Test Drive", pay_now_btn: "Pay Now", sold_out: "SOLD OUT",
+                book_appointment: "Book a Car Viewing Appointment", select_car: "Select a Car", submit_appointment: "Submit Appointment Request", appointment_note: "We will confirm your appointment via WhatsApp or phone call within 2 hours.",
+                sell_car_title: "Sell Your Car", upload_car_photos: "Upload Car Photos (1-15 images):", upload_id_photos: "Upload National ID Photos (1-15 images):", upload_passport_photos: "Upload Your Passport Photos (1-15 images):", submit_valuation: "Submit Valuation Request",
+                contact_us: "Contact Us", call: "Call:", whatsapp: "WhatsApp:", email: "Email:", address: "Address:", get_directions: "Get Directions",
+                faq_title: "Frequently Asked Questions",
+                admin_dashboard: "ADMIN DASHBOARD", logout: "Logout", manage_cars: "1. Manage Cars (Premium & Second Hand)", premium_cars_label: "🚗 Premium Cars", secondhand_cars_label: "🔄 Second Hand Cars", add_premium: "Add Premium Car", add_second: "Add Second Hand Car",
+                client_messages: "2. Client Messages & Replies", send_reply: "Send Reply", sell_leads: "3. Sell Car Leads", transactions: "4. Payment Transactions", newsletter: "5. Newsletter Subscribers", reviews: "6. Customer Reviews", appointments: "7. Appointments Booked", website_manager: "8. Website Manager",
+                homepage_hero: "Homepage Hero", contact_info: "Contact Info", social_links: "Social Links", faq_items: "FAQ Items (one per line: Question|Answer)", save_settings: "Save Website Settings", export_data: "Export All Data (CSV)",
+                upload_images_label: "Upload Car Images (1-15 photos, click X to remove):",
+                messages: "Messages", send: "📤 Send Message", view: "📥 View My Messages", send_btn: "Send", load: "Load My Messages",
+                schedule_test_drive: "Schedule Test Drive", confirm_test_drive: "Confirm Test Drive", mpesa_payment: "M-PESA Payment",
+                financing_title: "Car Financing Application", upload_id_photo: "Upload ID Photo (Front side):", select_car_finance: "Select Car You Want to Finance", employment_status: "Employment Status", submit_financing: "Submit Financing Application", financing_note: "Our team will review your application and contact you within 24 hours.", financing_apps: "9. Financing Applications",
+            },
+            sw: {
+                nav_home: "Nyumbani", nav_premium: "Magari ya Kifahari", nav_secondhand: "Magari ya Mitumba", nav_appointment: "Weka Uteuzi", nav_sell: "Uza Gari Lako", nav_faq: "Maswali", nav_contact: "Wasiliana", nav_financing: "Ufadhili",
+                browse_cars: "Vinjari Magari", featured_cars: "Magari Yanayoangaziwa", customer_reviews: "Maoni ya Wateja", write_review: "Andika Maoni", financing_calculator: "Kikokotoo cha Fedha", calculate: "Kokotoa", get_deals: "Pata Ofa Mpya", subscribe: "Jisajili",
+                filter: "Chuja", reset: "Weka Upya", admin_login: "Ingia kwa Msimamizi", test_drive_btn: "Jaribu Kuendesha", pay_now_btn: "Lipa Sasa", sold_out: "IMEUZWA",
+                book_appointment: "Panga Uteuzi wa Kutazama Gari", select_car: "Chagua Gari", submit_appointment: "Tuma Ombi la Uteuzi", appointment_note: "Tutathibitisha uteuzi wako kwa WhatsApp au simu ndani ya saa 2.",
+                sell_car_title: "Uza Gari Lako", upload_car_photos: "Pakia Picha za Gari (1-15):", upload_id_photos: "Pakia Picha za Kitambulisho (1-15):", upload_passport_photos: "Pakia Picha yako ya Pasipoti (1-15):", submit_valuation: "Tuma Ombi la Ukadiriaji",
+                contact_us: "Wasiliana Nasi", call: "Piga:", whatsapp: "WhatsApp:", email: "Barua pepe:", address: "Anwani:", get_directions: "Pata Maelekezo",
+                faq_title: "Maswali Yanayoulizwa Mara kwa Mara",
+                admin_dashboard: "DASHIBODI YA MSIMAMIZI", logout: "Toka", manage_cars: "1. Simamia Magari", premium_cars_label: "🚗 Magari ya Kifahari", secondhand_cars_label: "🔄 Magari ya Mitumba", add_premium: "Ongeza Gari la Kifahari", add_second: "Ongeza Gari la Mitumba",
+                client_messages: "2. Ujumbe wa Wateja na Majibu", send_reply: "Tuma Jibu", sell_leads: "3. Wateja Wanaouza Magari", transactions: "4. Malipo", newsletter: "5. Wanajisajili wa Jarida", reviews: "6. Maoni ya Wateja", appointments: "7. Uteuzi Uliopangwa", website_manager: "8. Meneja wa Tovuti",
+                homepage_hero: "Sehemu ya Mbele", contact_info: "Taarifa za Mawasiliano", social_links: "Viungo vya Mitandao ya Kijamii", faq_items: "Maswali na Majibu (moja kwa mstari: Swali|Jibu)", save_settings: "Hifadhi Mipangilio", export_data: "Toa Data Zote (CSV)",
+                upload_images_label: "Pakia Picha za Gari (picha 1-15, bofya X kuondoa):",
+                messages: "Ujumbe", send: "📤 Tuma Ujumbe", view: "📥 Tazama Ujumbe Wangu", send_btn: "Tuma", load: "Pakia Ujumbe Wangu",
+                schedule_test_drive: "Panga Majaribio ya Kuendesha", confirm_test_drive: "Thibitisha Majaribio", mpesa_payment: "Malipo ya M-PESA",
+                financing_title: "Ombi la Ufadhili wa Gari", upload_id_photo: "Pakia Picha ya Kitambulisho (Upande wa Mbele):", select_car_finance: "Chagua Gari Unalotaka Kufadhiliwa", employment_status: "Hali ya Ajira", submit_financing: "Tuma Ombi la Ufadhili", financing_note: "Timu yetu itakagua ombi lako na itakuwasiliana ndani ya saa 24.", financing_apps: "9. Maombi ya Ufadhili",
+            },
+            fr: {
+                nav_home: "Accueil", nav_premium: "Voitures Premium", nav_secondhand: "Voitures d'Occasion", nav_appointment: "Prendre RDV", nav_sell: "Vendre votre voiture", nav_faq: "FAQ", nav_contact: "Contact", nav_financing: "Financement",
+                browse_cars: "Parcourir", featured_cars: "Voitures en vedette", customer_reviews: "Avis clients", write_review: "Écrire un avis", financing_calculator: "Calculateur de financement", calculate: "Calculer", get_deals: "Recevoir les offres", subscribe: "S'abonner",
+                filter: "Filtrer", reset: "Réinitialiser", admin_login: "Connexion Admin", test_drive_btn: "Essai routier", pay_now_btn: "Payer maintenant", sold_out: "VENDU",
+                book_appointment: "Réserver une visite", select_car: "Choisir une voiture", submit_appointment: "Envoyer la demande", appointment_note: "Nous confirmerons votre rendez-vous par WhatsApp ou téléphone sous 2 heures.",
+                sell_car_title: "Vendre votre voiture", upload_car_photos: "Télécharger les photos (1-15):", upload_id_photos: "Télécharger CNI (1-15):", upload_passport_photos: "Télécharger passeport (1-15):", submit_valuation: "Soumettre la demande",
+                contact_us: "Nous contacter", call: "Appeler:", whatsapp: "WhatsApp:", email: "Email:", address: "Adresse:", get_directions: "Itinéraire",
+                faq_title: "Foire aux questions",
+                admin_dashboard: "TABLEAU DE BORD ADMIN", logout: "Déconnexion", manage_cars: "1. Gérer les voitures", premium_cars_label: "🚗 Voitures Premium", secondhand_cars_label: "🔄 Voitures d'occasion", add_premium: "Ajouter Premium", add_second: "Ajouter Occasion",
+                client_messages: "2. Messages clients", send_reply: "Répondre", sell_leads: "3. Leads de vente", transactions: "4. Transactions", newsletter: "5. Abonnés newsletter", reviews: "6. Avis clients", appointments: "7. Rendez-vous", website_manager: "8. Gestion du site",
+                homepage_hero: "Bannière d'accueil", contact_info: "Coordonnées", social_links: "Liens sociaux", faq_items: "FAQ (une par ligne: Question|Réponse)", save_settings: "Enregistrer", export_data: "Exporter les données (CSV)",
+                upload_images_label: "Télécharger les photos (1-15, cliquez X pour supprimer):",
+                messages: "Messages", send: "📤 Envoyer", view: "📥 Voir mes messages", send_btn: "Envoyer", load: "Charger mes messages",
+                schedule_test_drive: "Planifier un essai", confirm_test_drive: "Confirmer", mpesa_payment: "Paiement M-PESA",
+                financing_title: "Demande de financement automobile", upload_id_photo: "Télécharger la photo de la CNI (recto):", select_car_finance: "Choisissez la voiture à financer", employment_status: "Situation professionnelle", submit_financing: "Soumettre la demande", financing_note: "Notre équipe examinera votre demande et vous contactera sous 24 heures.", financing_apps: "9. Demandes de financement",
+            }
+        };
+
+        let currentLang = localStorage.getItem('language') || 'en';
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.innerHTML = t[key];
+            });
+            const toggleBtn = document.getElementById('languageToggle');
+            if (toggleBtn) {
+                if (currentLang === 'en') toggleBtn.innerHTML = '🌍 EN';
+                else if (currentLang === 'sw') toggleBtn.innerHTML = '🌍 SW';
+                else if (currentLang === 'fr') toggleBtn.innerHTML = '🌍 FR';
+            }
+            renderAllCarsAndUI();
+        }
+
+        function cycleLanguage() {
+            if (currentLang === 'en') currentLang = 'sw';
+            else if (currentLang === 'sw') currentLang = 'fr';
+            else currentLang = 'en';
+            localStorage.setItem('language', currentLang);
+            applyLanguage();
+        }
+
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        document.getElementById('languageToggle').addEventListener('click', cycleLanguage);
+
+        // ============ DATA (same as previous working version) ==========
+        let premiumCars = [
+            { id: 1, brand: "Toyota", model: "Harrier", year: 2020, mileage: 52000, price: 3650000, images: ["https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800"], description: "Elegant SUV", sold: false, featured: true },
+            { id: 2, brand: "Subaru", model: "Forester", year: 2021, mileage: 38000, price: 2850000, images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800"], description: "AWD Safety", sold: false, featured: true },
+            { id: 3, brand: "Mercedes", model: "C200", year: 2019, mileage: 45000, price: 4950000, images: ["https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800"], description: "Luxury sedan", sold: false, featured: true }
+        ];
+        let secondHandCars = [
+            { id: 101, brand: "Toyota", model: "Vitz", year: 2015, mileage: 89000, price: 650000, images: ["https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800"], description: "Good fuel economy" },
+            { id: 102, brand: "Honda", model: "Fit", year: 2016, mileage: 76000, price: 720000, images: ["https://images.unsplash.com/photo-1568844291971-c5a9c799c6c0?w=800"], description: "Spacious" }
+        ];
+        let nextPremiumId = 4, nextSecondId = 103;
+        let messages = [], transactions = [], sellCarSubmissions = [], newsletterSubscribers = [], reviews = [{ name: "John K.", rating: 5, comment: "Excellent service!", date: "2025-03-15" }];
+        let appointments = [];
+        let financingApplications = [];
+        let websiteSettings = {
+            heroTitle: "Drive Your Dream, The Elite Way",
+            heroSubtitle: "Premium pre-owned cars in Kenya with warranty & trust",
+            phone: "+254  742 525695",
+            whatsapp: "+254  742 525695",
+            email: "elitedrivedealers@gmail.com",
+            address: "Kiambu Road, Fourways, Kiambu, Kenya",
+            facebookLink: "https://m.me/61576350609434",
+            faqItems: [
+                { q: "Do you offer financing for cars?", a: "Yes! We have flexible financing options with competitive interest rates. Use our financing calculator on the homepage to estimate monthly payments." },
+                { q: "Can I return a car after purchase?", a: "Absolutely. We offer a 7-day money-back guarantee on all vehicles." },
+                { q: "What warranty do you provide?", a: "All our premium cars come with a 1-year mechanical warranty. Second-hand cars have a 6-month warranty." },
+                { q: "Do you accept trade-ins?", a: "Yes! Fill out the 'Sell Your Car' form for a competitive trade-in value." }
+            ]
+        };
+        let isAdminLoggedIn = false;
+
+        function formatPrice(p) { return "KES " + p.toLocaleString(); }
+        function showToast(msg) { const t = document.createElement('div'); t.className = 'success-toast'; t.innerHTML = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+        function saveData() {
+            localStorage.setItem('premiumCars', JSON.stringify(premiumCars));
+            localStorage.setItem('secondHandCars', JSON.stringify(secondHandCars));
+            localStorage.setItem('messages', JSON.stringify(messages));
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            localStorage.setItem('sellCarSubmissions', JSON.stringify(sellCarSubmissions));
+            localStorage.setItem('newsletterSubscribers', JSON.stringify(newsletterSubscribers));
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            localStorage.setItem('financingApplications', JSON.stringify(financingApplications));
+            localStorage.setItem('websiteSettings', JSON.stringify(websiteSettings));
+        }
+        function loadData() {
+            const s = localStorage;
+            if (s.getItem('premiumCars')) premiumCars = JSON.parse(s.getItem('premiumCars'));
+            if (s.getItem('secondHandCars')) secondHandCars = JSON.parse(s.getItem('secondHandCars'));
+            if (s.getItem('messages')) messages = JSON.parse(s.getItem('messages'));
+            if (s.getItem('transactions')) transactions = JSON.parse(s.getItem('transactions'));
+            if (s.getItem('sellCarSubmissions')) sellCarSubmissions = JSON.parse(s.getItem('sellCarSubmissions'));
+            if (s.getItem('newsletterSubscribers')) newsletterSubscribers = JSON.parse(s.getItem('newsletterSubscribers'));
+            if (s.getItem('reviews')) reviews = JSON.parse(s.getItem('reviews'));
+            if (s.getItem('appointments')) appointments = JSON.parse(s.getItem('appointments'));
+            if (s.getItem('financingApplications')) financingApplications = JSON.parse(s.getItem('financingApplications'));
+            if (s.getItem('websiteSettings')) websiteSettings = JSON.parse(s.getItem('websiteSettings'));
+        }
+        function sendWhatsApp(msg) { window.open(`https://wa.me/${websiteSettings.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(msg)}`, '_blank'); }
+
+        async function filesToBase64Array(files, existingArray = []) {
+            if (!files || files.length === 0) return existingArray;
+            if (existingArray.length + files.length > 15) throw new Error("Maximum 15 photos allowed");
+            const results = [...existingArray];
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                const base64 = await new Promise((resolve, reject) => {
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                results.push(base64);
+            }
+            return results;
+        }
+
+        function setupMultiPreviewWithDelete(fileInputId, previewContainerId, hiddenDataId) {
+            const input = document.getElementById(fileInputId);
+            const container = document.getElementById(previewContainerId);
+            const hidden = document.getElementById(hiddenDataId);
+            let currentImages = [];
+            const updateHidden = () => { hidden.value = JSON.stringify(currentImages); };
+            const renderPreviews = () => {
+                container.innerHTML = '';
+                currentImages.forEach((img, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    const imgEl = document.createElement('img');
+                    imgEl.src = img;
+                    imgEl.className = 'preview-thumb';
+                    const delBtn = document.createElement('span');
+                    delBtn.innerHTML = '✕';
+                    delBtn.className = 'delete-preview';
+                    delBtn.onclick = () => {
+                        currentImages.splice(idx, 1);
+                        renderPreviews();
+                        updateHidden();
+                    };
+                    div.appendChild(imgEl);
+                    div.appendChild(delBtn);
+                    container.appendChild(div);
+                });
+            };
+            input.addEventListener('change', async () => {
+                const files = Array.from(input.files);
+                if (files.length + currentImages.length > 15) { alert("Maximum 15 photos allowed"); return; }
+                for (const file of files) {
+                    const reader = new FileReader();
+                    const base64 = await new Promise((resolve) => {
+                        reader.onload = () => resolve(reader.result);
+                        reader.readAsDataURL(file);
+                    });
+                    currentImages.push(base64);
+                }
+                renderPreviews();
+                updateHidden();
+                input.value = '';
+            });
+            if (hidden.value) {
+                try { currentImages = JSON.parse(hidden.value); renderPreviews(); } catch (e) { }
+            }
+            return { getImages: () => currentImages, setImages: (imgs) => { currentImages = imgs; renderPreviews(); updateHidden(); } };
+        }
+
+        let premUploadHandler, secUploadHandler;
+        function initAdminUploads() {
+            premUploadHandler = setupMultiPreviewWithDelete('premImageFiles', 'premMultiPreview', 'premImagesData');
+            secUploadHandler = setupMultiPreviewWithDelete('secImageFiles', 'secMultiPreview', 'secImagesData');
+        }
+        initAdminUploads();
+
+        document.getElementById('addPremiumBtn')?.addEventListener('click', async () => {
+            const images = premUploadHandler.getImages();
+            if (images.length === 0) return alert("Please upload at least 1 car image");
+            const newCar = {
+                id: nextPremiumId++,
+                brand: document.getElementById('premBrand').value,
+                model: document.getElementById('premModel').value,
+                year: parseInt(document.getElementById('premYear').value),
+                mileage: parseInt(document.getElementById('premMileage').value),
+                price: parseInt(document.getElementById('premPrice').value),
+                images: images,
+                description: document.getElementById('premDescription').value,
+                featured: document.getElementById('premFeatured').value === 'yes',
+                sold: document.getElementById('premStatus').value === 'sold'
+            };
+            if (!newCar.brand || !newCar.model) return alert("Fill brand & model");
+            premiumCars.push(newCar); saveData(); renderPremiumCars(); renderAdminPremiumList(); premUploadHandler.setImages([]); showToast("Premium car added!");
+        });
+
+        document.getElementById('addSecondBtn')?.addEventListener('click', async () => {
+            const images = secUploadHandler.getImages();
+            if (images.length === 0) return alert("Upload at least 1 car image");
+            const newCar = {
+                id: nextSecondId++,
+                brand: document.getElementById('secBrand').value,
+                model: document.getElementById('secModel').value,
+                year: parseInt(document.getElementById('secYear').value),
+                mileage: parseInt(document.getElementById('secMileage').value),
+                price: parseInt(document.getElementById('secPrice').value),
+                images: images,
+                description: document.getElementById('secDescription').value
+            };
+            if (!newCar.brand || !newCar.model) return alert("Fill brand & model");
+            secondHandCars.push(newCar); saveData(); renderAdminSecondList(); renderSecondHandCarsForPublic(); secUploadHandler.setImages([]); showToast("Second hand car added!");
+        });
+
+        function openGallery(imagesArray) {
+            if (!imagesArray || imagesArray.length === 0) return;
+            const modal = document.getElementById('galleryModal');
+            const mainImg = document.getElementById('galleryMainImg');
+            const thumbsContainer = document.getElementById('galleryThumbs');
+            mainImg.src = imagesArray[0];
+            thumbsContainer.innerHTML = imagesArray.map((src, idx) => `<img src="${src}" class="gallery-thumb ${idx === 0 ? 'active' : ''}" data-src="${src}">`).join('');
+            document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+                thumb.onclick = () => {
+                    mainImg.src = thumb.getAttribute('data-src');
+                    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                };
+            });
+            modal.style.display = 'flex';
+        }
+
+        function renderCarCards(arr, containerId, showBtns) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            if (arr.length === 0) { container.innerHTML = "<p>No cars.</p>"; return; }
+            const t = translations[currentLang];
+            container.innerHTML = arr.map(car => `
+        <div class="car-card ${car.sold ? 'sold-car' : ''}">
+          ${car.sold ? '<div class="sold-badge">' + (t.sold_out || 'SOLD') + '</div>' : ''}
+          <img src="${car.images && car.images[0] ? car.images[0] : 'https://placehold.co/800x600'}" class="gallery-trigger" data-images='${JSON.stringify(car.images || [])}' style="cursor:pointer;">
+          <div class="car-info">
+            <h3>${car.brand} ${car.model} (${car.year})</h3>
+            <p><i class="fas fa-tachometer-alt"></i> ${car.mileage.toLocaleString()} km</p>
+            <div class="price">${formatPrice(car.price)}</div>
+            ${showBtns && !car.sold ? `<div class="button-group">
+              <button class="btn-outline btn-small testdriveBtn" data-id="${car.id}"><i class="fas fa-calendar-alt"></i> ${t.test_drive_btn || 'Test Drive'}</button>
+              <button class="btn-primary btn-small paynowBtn" data-id="${car.id}"><i class="fas fa-credit-card"></i> ${t.pay_now_btn || 'Pay Now'}</button>
+            </div>` : (car.sold ? '<p style="color:#dc2626;">' + (t.sold_out || 'SOLD OUT') + '</p>' : '')}
+          </div>
+        </div>
+      `).join('');
+            document.querySelectorAll('.gallery-trigger').forEach(img => {
+                img.removeEventListener('click', handleGalleryClick);
+                img.addEventListener('click', handleGalleryClick);
+            });
+            document.querySelectorAll('.testdriveBtn').forEach(btn => btn.onclick = () => openBookingModal(arr.find(c => c.id == parseInt(btn.dataset.id))));
+            document.querySelectorAll('.paynowBtn').forEach(btn => btn.onclick = () => openPaymentModal(arr.find(c => c.id == parseInt(btn.dataset.id))));
+        }
+
+        function renderSecondHandCarsForPublic(filterBrand = '') {
+            const container = document.getElementById('secondHandCarsContainer');
+            if (!container) return;
+            let filtered = [...secondHandCars];
+            if (filterBrand) filtered = filtered.filter(c => c.brand.toLowerCase().includes(filterBrand.toLowerCase()));
+            if (filtered.length === 0) { container.innerHTML = "<p>No second hand cars found.</p>"; return; }
+            const t = translations[currentLang];
+            container.innerHTML = filtered.map(car => `
+        <div class="car-card">
+          <img src="${car.images && car.images[0] ? car.images[0] : 'https://placehold.co/800x600'}" class="gallery-trigger" data-images='${JSON.stringify(car.images || [])}' style="cursor:pointer;">
+          <div class="car-info">
+            <h3>${car.brand} ${car.model} (${car.year})</h3>
+            <p><i class="fas fa-tachometer-alt"></i> ${car.mileage.toLocaleString()} km</p>
+            <div class="price">${formatPrice(car.price)}</div>
+            <p><small>${car.description}</small></p>
+            <div class="button-group">
+              <button class="btn-outline btn-small secondTestdriveBtn" data-id="${car.id}"><i class="fas fa-calendar-alt"></i> ${t.test_drive_btn || 'Test Drive'}</button>
+              <button class="btn-primary btn-small secondPayBtn" data-id="${car.id}"><i class="fas fa-credit-card"></i> ${t.pay_now_btn || 'Pay Now'}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+            document.querySelectorAll('.gallery-trigger').forEach(img => {
+                img.removeEventListener('click', handleGalleryClick);
+                img.addEventListener('click', handleGalleryClick);
+            });
+            document.querySelectorAll('.secondTestdriveBtn').forEach(btn => btn.onclick = () => openBookingModal(filtered.find(c => c.id == parseInt(btn.dataset.id))));
+            document.querySelectorAll('.secondPayBtn').forEach(btn => btn.onclick = () => openPaymentModal(filtered.find(c => c.id == parseInt(btn.dataset.id))));
+        }
+
+        function handleGalleryClick(e) {
+            const img = e.currentTarget;
+            const images = JSON.parse(img.getAttribute('data-images') || '[]');
+            openGallery(images);
+        }
+
+        document.querySelector('#galleryModal .close-modal').onclick = () => document.getElementById('galleryModal').style.display = 'none';
+
+        function renderPremiumCars() {
+            renderCarCards(premiumCars, 'inventory-cars', true);
+            renderCarCards(premiumCars.filter(c => c.featured), 'featured-cars-container', true);
+            if (isAdminLoggedIn) renderAdminPremiumList();
+        }
+        function renderAdminPremiumList() {
+            const container = document.getElementById('premiumCarsList');
+            if (!container) return;
+            container.innerHTML = premiumCars.map(car => `<div class="admin-item"><span><strong>${car.brand} ${car.model}</strong> - ${formatPrice(car.price)} ${car.sold ? '🔴 SOLD' : ''}</span><div><button class="btn-admin" onclick="toggleSold(${car.id})">${car.sold ? 'Available' : 'Sold'}</button><button class="btn-admin btn-danger" onclick="deletePremiumCar(${car.id})">Delete</button></div></div>`).join('');
+        }
+        function renderAdminSecondList() {
+            const container = document.getElementById('secondHandCarsList');
+            if (!container) return;
+            container.innerHTML = secondHandCars.map(car => `<div class="admin-item"><span><strong>${car.brand} ${car.model}</strong> (${car.year}) - ${formatPrice(car.price)}</span><button class="btn-admin btn-danger" onclick="deleteSecondCar(${car.id})">Delete</button></div>`).join('');
+        }
+        function renderAdminMessages() { const c = document.getElementById('adminMessagesList'); if (c) c.innerHTML = messages.map(m => `<div class="admin-item"><strong>${m.name}</strong>: ${m.message}<br><small>${m.timestamp}</small>${m.reply ? `<br><span style="color:#facc15;">Reply: ${m.reply}</span>` : ''}<button class="btn-admin btn-small" onclick="setReplyId(${m.id})">Reply</button><button class="btn-admin btn-danger" onclick="deleteMessage(${m.id})">Delete</button></div>`).join(''); }
+        function renderAdminTransactions() { const c = document.getElementById('adminTransactionsList'); if (c) c.innerHTML = transactions.map(t => `<div class="admin-item">${t.customerName} | ${t.amount}<br><small>${t.timestamp}</small><button class="btn-admin btn-danger" onclick="deleteTransaction(${t.id})">Delete</button></div>`).join(''); }
+        function renderAdminSell() {
+            const c = document.getElementById('adminSellList');
+            if (!c) return;
+            c.innerHTML = sellCarSubmissions.map(s => `<div class="admin-item"><div><strong>${s.name}</strong> (ID: ${s.nationalId})<br>Phone: ${s.phone} | Email: ${s.email}<br>Car: ${s.brand} ${s.model} (${s.year}) | ${s.mileage} | ${s.condition}<br><small>Submitted: ${s.date}</small><br>${s.carImages ? `${s.carImages.length} car photos | ` : ''}${s.idImages ? `${s.idImages.length} ID photos | ` : ''}${s.passportImages ? `${s.passportImages.length} passport photos` : ''}</div><button class="btn-admin btn-danger" onclick="deleteSell(${s.id})">Delete</button></div>`).join('');
+        }
+        function renderAdminNewsletter() { const c = document.getElementById('adminNewsletterList'); if (c) c.innerHTML = newsletterSubscribers.map(n => `<div class="admin-item">${n.email}<button class="btn-admin btn-danger" onclick="deleteNewsletter(${n.id})">Delete</button></div>`).join(''); }
+        function renderAdminReviews() { const c = document.getElementById('adminReviewsList'); if (c) c.innerHTML = reviews.map(r => `<div class="admin-item">⭐ ${r.name} - ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}<br>${r.comment}<br><small>${r.date}</small><button class="btn-admin btn-danger" onclick="deleteReview('${r.name}')">Delete</button></div>`).join(''); }
+        function renderAdminAppointments() {
+            const container = document.getElementById('adminAppointmentsList');
+            if (!container) return;
+            if (appointments.length === 0) { container.innerHTML = "<p>No appointments booked yet.</p>"; return; }
+            container.innerHTML = appointments.map(a => `<div class="admin-item"><div><strong>${a.carName}</strong><br>Customer: ${a.name} (${a.phone}, ${a.email})<br>Date/Time: ${a.datetime}<br>Message: ${a.message || "None"}<br><small>Booked: ${a.timestamp}</small></div><button class="btn-admin btn-danger" onclick="deleteAppointment(${a.id})">Delete</button></div>`).join('');
+        }
+        function deleteAppointment(id) { appointments = appointments.filter(a => a.id !== id); saveData(); renderAdminAppointments(); showToast("Appointment deleted"); }
+
+        function renderAdminFinancing() {
+            const container = document.getElementById('adminFinancingList');
+            if (!container) return;
+            if (financingApplications.length === 0) { container.innerHTML = "<p>No financing applications yet.</p>"; return; }
+            container.innerHTML = financingApplications.map(app => `
+        <div class="admin-item">
+          <div><strong>${app.name}</strong> (ID: ${app.idNumber})<br>
+          Phone: ${app.phone} | Email: ${app.email}<br>
+          Car: ${app.carName}<br>
+          Loan Amount: ${formatPrice(app.loanAmount)} | Employment: ${app.employment}<br>
+          Monthly Income: ${formatPrice(app.monthlyIncome)}<br>
+          <small>Submitted: ${app.timestamp}</small><br>
+          ${app.idPhoto ? `<a href="${app.idPhoto}" target="_blank">View ID Photo</a>` : ''}
+          </div>
+          <button class="btn-admin btn-danger" onclick="deleteFinancingApp(${app.id})">Delete</button>
+        </div>
+      `).join('');
+        }
+        function deleteFinancingApp(id) { financingApplications = financingApplications.filter(app => app.id !== id); saveData(); renderAdminFinancing(); showToast("Application deleted"); }
+
+        function loadWebsiteSettingsToForm() {
+            document.getElementById('websiteHeroTitle').value = websiteSettings.heroTitle;
+            document.getElementById('websiteHeroSubtitle').value = websiteSettings.heroSubtitle;
+            document.getElementById('websitePhone').value = websiteSettings.phone;
+            document.getElementById('websiteWhatsapp').value = websiteSettings.whatsapp;
+            document.getElementById('websiteEmail').value = websiteSettings.email;
+            document.getElementById('websiteAddress').value = websiteSettings.address;
+            document.getElementById('websiteFacebook').value = websiteSettings.facebookLink;
+            const faqText = websiteSettings.faqItems.map(f => `${f.q}|${f.a}`).join('\n');
+            document.getElementById('websiteFaqItems').value = faqText;
+        }
+        function saveWebsiteSettings() {
+            websiteSettings.heroTitle = document.getElementById('websiteHeroTitle').value;
+            websiteSettings.heroSubtitle = document.getElementById('websiteHeroSubtitle').value;
+            websiteSettings.phone = document.getElementById('websitePhone').value;
+            websiteSettings.whatsapp = document.getElementById('websiteWhatsapp').value;
+            websiteSettings.email = document.getElementById('websiteEmail').value;
+            websiteSettings.address = document.getElementById('websiteAddress').value;
+            websiteSettings.facebookLink = document.getElementById('websiteFacebook').value;
+            const faqLines = document.getElementById('websiteFaqItems').value.split('\n');
+            websiteSettings.faqItems = faqLines.filter(l => l.trim() && l.includes('|')).map(l => { const [q, a] = l.split('|'); return { q: q.trim(), a: a.trim() }; });
+            saveData();
+            applyWebsiteSettings();
+            showToast("Website settings saved!");
+        }
+        function applyWebsiteSettings() {
+            document.getElementById('heroTitle').innerText = websiteSettings.heroTitle;
+            document.getElementById('heroSubtitle').innerText = websiteSettings.heroSubtitle;
+            document.getElementById('contactPhone').innerText = websiteSettings.phone;
+            document.getElementById('contactWhatsapp').innerText = websiteSettings.whatsapp;
+            document.getElementById('contactEmail').innerText = websiteSettings.email;
+            document.getElementById('contactAddress').innerText = websiteSettings.address;
+            const faqContainer = document.getElementById('faqContainer');
+            if (faqContainer) {
+                faqContainer.innerHTML = websiteSettings.faqItems.map(f => `<div class="faq-item"><div class="faq-question">❓ ${f.q}</div><div class="faq-answer">${f.a}</div></div>`).join('');
+            }
+            const facebookBtn = document.querySelector('.facebook-btn');
+            if (facebookBtn) facebookBtn.href = websiteSettings.facebookLink;
+            const emailBtn = document.querySelector('.email-btn');
+            if (emailBtn) emailBtn.href = `mailto:${websiteSettings.email}`;
+        }
+        document.getElementById('saveWebsiteSettings')?.addEventListener('click', saveWebsiteSettings);
+
+        function deletePremiumCar(id) { premiumCars = premiumCars.filter(c => c.id !== id); saveData(); renderPremiumCars(); showToast("Deleted"); }
+        function deleteSecondCar(id) { secondHandCars = secondHandCars.filter(c => c.id !== id); saveData(); renderAdminSecondList(); renderSecondHandCarsForPublic(); showToast("Deleted"); }
+        function toggleSold(id) { const car = premiumCars.find(c => c.id === id); if (car) { car.sold = !car.sold; saveData(); renderPremiumCars(); showToast(car.sold ? "Marked Sold" : "Available"); } }
+        function deleteTransaction(id) { transactions = transactions.filter(t => t.id !== id); saveData(); renderAdminTransactions(); }
+        function deleteSell(id) { sellCarSubmissions = sellCarSubmissions.filter(s => s.id !== id); saveData(); renderAdminSell(); }
+        function deleteNewsletter(id) { newsletterSubscribers = newsletterSubscribers.filter(n => n.id !== id); saveData(); renderAdminNewsletter(); }
+        function deleteMessage(id) { messages = messages.filter(m => m.id !== id); saveData(); renderAdminMessages(); showToast("Message deleted"); }
+        function deleteReview(name) { reviews = reviews.filter(r => r.name !== name); saveData(); renderAdminReviews(); document.getElementById('reviewsContainer').innerHTML = reviews.map(r => `<div class="testimonial"><i class="fas fa-quote-left"></i><p>${r.comment}</p><div class="rating">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div><strong>- ${r.name}</strong></div>`).join(''); showToast("Review deleted"); }
+
+        function addMessage(name, email, phone, message) { messages.push({ id: Date.now(), name, email, phone, message, reply: null, timestamp: new Date().toLocaleString() }); saveData(); sendWhatsApp(`📩 ${name}: ${message}`); showToast("Message sent!"); }
+        function sendReply() { const id = parseInt(document.getElementById('replyMsgId').value); const reply = document.getElementById('replyText').value; const msg = messages.find(m => m.id === id); if (msg && reply) { msg.reply = reply; saveData(); renderAdminMessages(); sendWhatsApp(`📨 Reply to ${msg.name}: ${reply}`); showToast("Reply sent!"); document.getElementById('replyText').value = ''; } }
+        function recordTransaction(name, phone, car, amount) { transactions.unshift({ id: Date.now(), customerName: name, customerPhone: phone, carModel: `${car.brand} ${car.model}`, amount, timestamp: new Date().toLocaleString() }); saveData(); sendWhatsApp(`💰 PAYMENT: ${name} paid ${amount} for ${car.brand} ${car.model}`); showToast("Payment recorded!"); }
+
+        document.getElementById('sellCarForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const carFiles = document.getElementById('sellCarImages').files;
+            const idFiles = document.getElementById('sellIdImages').files;
+            const passportFiles = document.getElementById('sellPassportImages').files;
+            if (carFiles.length === 0 || idFiles.length === 0 || passportFiles.length === 0) return alert("Please upload at least 1 photo for each category");
+            if (carFiles.length > 15 || idFiles.length > 15 || passportFiles.length > 15) return alert("Maximum 15 photos per category");
+            const carImages = await filesToBase64Array(carFiles, []);
+            const idImages = await filesToBase64Array(idFiles, []);
+            const passportImages = await filesToBase64Array(passportFiles, []);
+            const submission = {
+                name: document.getElementById('sellName').value,
+                phone: document.getElementById('sellPhone').value,
+                nationalId: document.getElementById('sellNationalId').value,
+                email: document.getElementById('sellEmail').value,
+                brand: document.getElementById('sellBrand').value,
+                model: document.getElementById('sellModel').value,
+                year: document.getElementById('sellYear').value,
+                mileage: document.getElementById('sellMileage').value,
+                condition: document.getElementById('sellCondition').value,
+                carImages, idImages, passportImages
+            };
+            if (!submission.name || !submission.phone || !submission.nationalId || !submission.email || !submission.brand || !submission.model || !submission.year || !submission.mileage || !submission.condition) return alert("Fill all fields");
+            sellCarSubmissions.unshift({ ...submission, id: Date.now(), date: new Date().toLocaleString() });
+            saveData();
+            sendWhatsApp(`🚗 Sell request: ${submission.name} (ID: ${submission.nationalId}) wants to sell ${submission.brand} ${submission.model}. Check admin panel for details.`);
+            showToast("Submitted! We will contact you within 24 hours.");
+            document.getElementById('sellCarForm').reset();
+            document.getElementById('sellCarMultiPreview').innerHTML = '';
+            document.getElementById('sellIdMultiPreview').innerHTML = '';
+            document.getElementById('sellPassportMultiPreview').innerHTML = '';
+        });
+
+        function addNewsletter(email) { if (!newsletterSubscribers.some(s => s.email === email)) { newsletterSubscribers.push({ email, id: Date.now(), date: new Date().toLocaleString() }); saveData(); showToast("Subscribed!"); } }
+        function loadClientMessages(email) { const msgs = messages.filter(m => m.email === email); document.getElementById('clientMessagesList').innerHTML = msgs.length ? msgs.map(m => `<div style="background:#f3f4f6; padding:10px; border-radius:12px; margin-bottom:10px;"><small>${m.timestamp}</small><p><strong>You:</strong> ${m.message}</p>${m.reply ? `<div style="color:#2e7d32; margin-top:5px;"><strong>Admin Reply:</strong> ${m.reply}</div>` : '<p style="color:#f59e0b;">Waiting for reply...</p>'}</div>`).join('') : '<p>No messages found.</p>'; }
+
+        function exportAllData() {
+            let csvRows = [];
+            csvRows.push(["=== PREMIUM CARS ==="]); csvRows.push(["ID", "Brand", "Model", "Year", "Mileage", "Price (KES)", "Sold", "Featured", "Description"]);
+            premiumCars.forEach(c => csvRows.push([c.id, c.brand, c.model, c.year, c.mileage, c.price, c.sold, c.featured, c.description]));
+            csvRows.push([]);
+            csvRows.push(["=== SECOND HAND CARS ==="]); csvRows.push(["ID", "Brand", "Model", "Year", "Mileage", "Price (KES)", "Description"]);
+            secondHandCars.forEach(c => csvRows.push([c.id, c.brand, c.model, c.year, c.mileage, c.price, c.description]));
+            csvRows.push([]);
+            csvRows.push(["=== CLIENT MESSAGES ==="]); csvRows.push(["ID", "Name", "Email", "Phone", "Message", "Reply", "Timestamp"]);
+            messages.forEach(m => csvRows.push([m.id, m.name, m.email, m.phone, m.message, m.reply || "", m.timestamp]));
+            csvRows.push([]);
+            csvRows.push(["=== SELL CAR LEADS ==="]); csvRows.push(["ID", "Name", "Phone", "National ID", "Email", "Brand", "Model", "Year", "Mileage", "Condition", "Date"]);
+            sellCarSubmissions.forEach(s => csvRows.push([s.id, s.name, s.phone, s.nationalId, s.email, s.brand, s.model, s.year, s.mileage, s.condition, s.date]));
+            csvRows.push([]);
+            csvRows.push(["=== PAYMENT TRANSACTIONS ==="]); csvRows.push(["ID", "Customer Name", "Phone", "Car Model", "Amount", "Timestamp"]);
+            transactions.forEach(t => csvRows.push([t.id, t.customerName, t.customerPhone, t.carModel, t.amount, t.timestamp]));
+            csvRows.push([]);
+            csvRows.push(["=== NEWSLETTER SUBSCRIBERS ==="]); csvRows.push(["Email", "Date Subscribed"]);
+            newsletterSubscribers.forEach(n => csvRows.push([n.email, n.date]));
+            csvRows.push([]);
+            csvRows.push(["=== CUSTOMER REVIEWS ==="]); csvRows.push(["Name", "Rating", "Comment", "Date"]);
+            reviews.forEach(r => csvRows.push([r.name, r.rating, r.comment, r.date]));
+            csvRows.push([]);
+            csvRows.push(["=== APPOINTMENTS BOOKED ==="]); csvRows.push(["ID", "Car", "Customer Name", "Phone", "Email", "Date/Time", "Message", "Booked Timestamp"]);
+            appointments.forEach(a => csvRows.push([a.id, a.carName, a.name, a.phone, a.email, a.datetime, a.message || "", a.timestamp]));
+            csvRows.push([]);
+            csvRows.push(["=== FINANCING APPLICATIONS ==="]); csvRows.push(["ID", "Name", "Phone", "Email", "ID Number", "Car", "Loan Amount", "Employment", "Monthly Income", "Timestamp"]);
+            financingApplications.forEach(app => csvRows.push([app.id, app.name, app.phone, app.email, app.idNumber, app.carName, app.loanAmount, app.employment, app.monthlyIncome, app.timestamp]));
+            const csvContent = csvRows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "elite_drive_dealer_full_data.csv";
+            link.click();
+            URL.revokeObjectURL(blob);
+            showToast("All data exported to CSV!");
+        }
+
+        function showAdminLogin() {
+            const overlay = document.createElement('div'); overlay.className = 'admin-login-overlay';
+            overlay.innerHTML = `<div class="admin-login-box"><h2>Admin Login</h2><input id="loginUsername" placeholder="Username"><input id="loginPassword" type="password"><button id="submitLoginBtn">Login</button><button id="closeLoginBtn" style="background:#6c757d; margin-top:10px;">Cancel</button></div>`;
+            document.body.appendChild(overlay);
+            document.getElementById('submitLoginBtn').onclick = () => {
+                if (document.getElementById('loginUsername').value === "Elite.Dennis@2025" && document.getElementById('loginPassword').value === "Elite@.#2025") {
+                    isAdminLoggedIn = true; localStorage.setItem('eliteAdminLoggedIn', 'true'); document.getElementById('adminPanel').classList.add('active-admin'); overlay.remove(); renderPremiumCars(); renderAdminMessages(); renderAdminTransactions(); renderAdminSell(); renderAdminNewsletter(); renderAdminReviews(); renderAdminAppointments(); renderAdminFinancing(); loadWebsiteSettingsToForm(); showToast("Admin access granted!");
+                } else alert("Invalid credentials");
+            };
+            document.getElementById('closeLoginBtn').onclick = () => overlay.remove();
+        }
+        function logoutAdmin() { isAdminLoggedIn = false; localStorage.removeItem('eliteAdminLoggedIn'); document.getElementById('adminPanel').classList.remove('active-admin'); showToast("Logged out"); }
+        function checkSession() { if (localStorage.getItem('eliteAdminLoggedIn') === 'true') { isAdminLoggedIn = true; document.getElementById('adminPanel').classList.add('active-admin'); renderPremiumCars(); renderAdminMessages(); renderAdminTransactions(); renderAdminSell(); renderAdminNewsletter(); renderAdminReviews(); renderAdminAppointments(); renderAdminFinancing(); loadWebsiteSettingsToForm(); } }
+
+        let currentCar = null;
+        function openBookingModal(car) { currentCar = car; document.getElementById('modalCarTitle').innerHTML = `<strong>${car.brand} ${car.model}</strong>`; document.getElementById('appointmentModal').style.display = 'flex'; flatpickr("#datetimePicker", { enableTime: true, dateFormat: "Y-m-d H:i" }); }
+        function openPaymentModal(car) { currentCar = car; document.getElementById('paymentCarTitle').innerHTML = `<strong>${car.brand} ${car.model}</strong>`; document.getElementById('paymentAmount').innerHTML = `Amount: ${formatPrice(car.price)}`; document.getElementById('paymentModal').style.display = 'flex'; }
+
+        function populateAppointmentCars() {
+            const select = document.getElementById('appointmentCarId');
+            if (!select) return;
+            const allCars = [...premiumCars, ...secondHandCars];
+            select.innerHTML = '<option value="">' + (translations[currentLang].select_car || 'Select a Car') + '</option>' + allCars.map(car => `<option value="${car.id}">${car.brand} ${car.model} (${car.year}) - ${formatPrice(car.price)}</option>`).join('');
+        }
+        function populateFinancingCars() {
+            const select = document.getElementById('finCarId');
+            if (!select) return;
+            const allCars = [...premiumCars, ...secondHandCars];
+            select.innerHTML = '<option value="">' + (translations[currentLang].select_car_finance || 'Select Car You Want to Finance') + '</option>' + allCars.map(car => `<option value="${car.id}">${car.brand} ${car.model} (${car.year}) - ${formatPrice(car.price)}</option>`).join('');
+        }
+
+        document.getElementById('appointmentForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const carId = parseInt(document.getElementById('appointmentCarId').value);
+            const allCars = [...premiumCars, ...secondHandCars];
+            const selectedCar = allCars.find(c => c.id === carId);
+            if (!selectedCar) return alert("Please select a car");
+            const name = document.getElementById('appointmentName').value.trim();
+            const phone = document.getElementById('appointmentPhone').value.trim();
+            const email = document.getElementById('appointmentEmail').value.trim();
+            const datetime = document.getElementById('appointmentDateTime').value;
+            const message = document.getElementById('appointmentMessage').value.trim();
+            if (!name || !phone || !email || !datetime) return alert("Please fill all required fields");
+            const newAppointment = { id: Date.now(), carId: selectedCar.id, carName: `${selectedCar.brand} ${selectedCar.model} (${selectedCar.year})`, name, phone, email, datetime, message, timestamp: new Date().toLocaleString() };
+            appointments.push(newAppointment);
+            saveData();
+            sendWhatsApp(`📅 NEW APPOINTMENT REQUEST 📅\n\nCar: ${newAppointment.carName}\nCustomer: ${name}\nPhone: ${phone}\nEmail: ${email}\nPreferred Date/Time: ${datetime}\nMessage: ${message || "No additional message"}`);
+            alert("Appointment request sent! We will confirm via WhatsApp within 2 hours.");
+            document.getElementById('appointmentForm').reset();
+            if (isAdminLoggedIn) renderAdminAppointments();
+        });
+
+        document.getElementById('financingForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const carId = parseInt(document.getElementById('finCarId').value);
+            const allCars = [...premiumCars, ...secondHandCars];
+            const selectedCar = allCars.find(c => c.id === carId);
+            if (!selectedCar) return alert("Please select a car");
+            const name = document.getElementById('finName').value.trim();
+            const phone = document.getElementById('finPhone').value.trim();
+            const email = document.getElementById('finEmail').value.trim();
+            const idNumber = document.getElementById('finIdNumber').value.trim();
+            const loanAmount = parseInt(document.getElementById('finLoanAmount').value);
+            const employment = document.getElementById('finEmployment').value;
+            const monthlyIncome = parseInt(document.getElementById('finMonthlyIncome').value);
+            const additionalInfo = document.getElementById('finAdditionalInfo').value.trim();
+            const idPhotoFile = document.getElementById('finIdPhoto').files[0];
+            let idPhotoBase64 = '';
+            if (idPhotoFile) {
+                const reader = new FileReader();
+                idPhotoBase64 = await new Promise((resolve) => {
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(idPhotoFile);
+                });
+            } else {
+                return alert("Please upload your ID photo");
+            }
+            if (!name || !phone || !email || !idNumber || !loanAmount || !employment || !monthlyIncome) {
+                return alert("Please fill all required fields");
+            }
+            const newApplication = {
+                id: Date.now(),
+                name, phone, email, idNumber,
+                carId: selectedCar.id,
+                carName: `${selectedCar.brand} ${selectedCar.model} (${selectedCar.year})`,
+                loanAmount, employment, monthlyIncome,
+                additionalInfo,
+                idPhoto: idPhotoBase64,
+                timestamp: new Date().toLocaleString()
+            };
+            financingApplications.push(newApplication);
+            saveData();
+            sendWhatsApp(`💰 FINANCING APPLICATION 💰\n\nCustomer: ${name}\nPhone: ${phone}\nEmail: ${email}\nID: ${idNumber}\nCar: ${newApplication.carName}\nLoan Amount: ${formatPrice(loanAmount)}\nEmployment: ${employment}\nMonthly Income: ${formatPrice(monthlyIncome)}\nMessage: ${additionalInfo || "None"}`);
+            alert("Financing application submitted! Our team will contact you within 24 hours.");
+            document.getElementById('financingForm').reset();
+            document.getElementById('finIdPhotoPreview').style.display = 'none';
+            if (isAdminLoggedIn) renderAdminFinancing();
+        });
+
+        document.getElementById('finIdPhoto')?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const previewDiv = document.getElementById('finIdPhotoPreview');
+                    const previewImg = document.getElementById('finIdPreviewImg');
+                    previewImg.src = ev.target.result;
+                    previewDiv.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('paymentForm')?.addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('payName').value.trim(), phone = document.getElementById('payPhone').value.trim(); if (!name || !phone) return alert("Enter details"); if (!/^254\d{9}$/.test(phone)) return alert("Valid: 2547xxxxxxxx"); recordTransaction(name, phone, currentCar, formatPrice(currentCar.price)); alert(`✅ STK Push sent to ${phone}`); document.getElementById('paymentModal').style.display = 'none'; });
+        document.getElementById('bookingForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert(`Test drive scheduled for ${currentCar.brand} ${currentCar.model}`); sendWhatsApp(`📅 Test drive: ${document.getElementById('custName').value} wants ${currentCar.brand} ${currentCar.model}`); document.getElementById('appointmentModal').style.display = 'none'; });
+        document.getElementById('clientMessageForm')?.addEventListener('submit', (e) => { e.preventDefault(); addMessage(document.getElementById('clientName').value, document.getElementById('clientEmail').value, document.getElementById('clientPhone').value, document.getElementById('clientMessage').value); document.getElementById('clientMessageForm').reset(); document.getElementById('clientInboxModal').style.display = 'none'; });
+        document.getElementById('loadMyMessagesBtn')?.addEventListener('click', () => { const email = document.getElementById('inboxEmailInput').value; if (email) loadClientMessages(email); else alert("Enter your email"); });
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => { e.preventDefault(); addNewsletter(document.getElementById('newsletterEmail').value); document.getElementById('newsletterEmail').value = ''; });
+        document.getElementById('calculateFinance')?.addEventListener('click', () => { const p = parseFloat(document.getElementById('financePrice').value) || 0, d = parseFloat(document.getElementById('financeDown').value) || 0, m = parseFloat(document.getElementById('financeMonths').value) || 36; const monthly = (p - d) / m + ((p - d) / m * 0.1); document.getElementById('financeResult').innerHTML = `Monthly: ${formatPrice(monthly)} for ${m} months`; });
+        document.getElementById('addReviewBtn')?.addEventListener('click', () => { const name = prompt("Name:"), rating = parseInt(prompt("Rating 1-5:")), comment = prompt("Review:"); if (name && rating && comment) { reviews.unshift({ name, rating, comment, date: new Date().toLocaleDateString() }); saveData(); document.getElementById('reviewsContainer').innerHTML = reviews.map(r => `<div class="testimonial"><i class="fas fa-quote-left"></i><p>${r.comment}</p><div class="rating">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div><strong>- ${r.name}</strong></div>`).join(''); if (isAdminLoggedIn) renderAdminReviews(); showToast("Review added!"); } });
+        document.getElementById('applyFilters')?.addEventListener('click', () => { let f = premiumCars; if (document.getElementById('filterBrand').value) f = f.filter(c => c.brand.toLowerCase().includes(document.getElementById('filterBrand').value.toLowerCase())); if (document.getElementById('filterMileage').value) f = f.filter(c => c.mileage <= parseInt(document.getElementById('filterMileage').value)); if (document.getElementById('filterYear').value) f = f.filter(c => c.year >= parseInt(document.getElementById('filterYear').value)); renderCarCards(f, 'inventory-cars', true); });
+        document.getElementById('resetFilters')?.addEventListener('click', () => { document.getElementById('filterBrand').value = ''; document.getElementById('filterMileage').value = ''; document.getElementById('filterYear').value = ''; renderCarCards(premiumCars, 'inventory-cars', true); });
+        document.getElementById('filterSecondBtn')?.addEventListener('click', () => { renderSecondHandCarsForPublic(document.getElementById('filterSecondBrand').value); });
+        document.getElementById('resetSecondBtn')?.addEventListener('click', () => { document.getElementById('filterSecondBrand').value = ''; renderSecondHandCarsForPublic(); });
+        document.getElementById('openInboxBtn')?.addEventListener('click', () => document.getElementById('clientInboxModal').style.display = 'flex');
+        document.getElementById('closeInboxBtn')?.addEventListener('click', () => document.getElementById('clientInboxModal').style.display = 'none');
+        document.getElementById('searchInventoryBtnHero')?.addEventListener('click', () => showPage('premium'));
+        document.getElementById('openAdminLoginBtn')?.addEventListener('click', showAdminLogin);
+        document.getElementById('adminLogoutBtn')?.addEventListener('click', logoutAdmin);
+        document.getElementById('sendReplyBtn')?.addEventListener('click', sendReply);
+        document.getElementById('exportDataBtn')?.addEventListener('click', exportAllData);
+        document.getElementById('getDirectionsBtn')?.addEventListener('click', () => window.open('https://maps.google.com/?q=Kiambu+Road+Fourways+Kiambu+Kenya', '_blank'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab')); document.getElementById(btn.dataset.tab + 'Tab').classList.add('active-tab'); }));
+
+        document.querySelectorAll('.section-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const contentId = header.dataset.section + 'Content';
+                const content = document.getElementById(contentId);
+                if (content) { content.classList.toggle('show'); header.classList.toggle('open'); }
+            });
+        });
+
+        function renderAllCarsAndUI() {
+            renderPremiumCars();
+            renderSecondHandCarsForPublic();
+            populateAppointmentCars();
+            populateFinancingCars();
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(`${pageId}-page`).classList.add('active-page');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+            if (pageId === 'premium') renderCarCards(premiumCars, 'inventory-cars', true);
+            if (pageId === 'home') renderCarCards(premiumCars.filter(c => c.featured), 'featured-cars-container', true);
+            if (pageId === 'secondhand') renderSecondHandCarsForPublic();
+            if (pageId === 'appointment') populateAppointmentCars();
+            if (pageId === 'financing') populateFinancingCars();
+        }
+        document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.dataset.page); }));
+        document.querySelectorAll('.close-modal, .close-payment').forEach(el => el.addEventListener('click', () => { document.getElementById('appointmentModal').style.display = 'none'; document.getElementById('paymentModal').style.display = 'none'; }));
+        window.onclick = (e) => { if (e.target === document.getElementById('appointmentModal')) document.getElementById('appointmentModal').style.display = 'none'; if (e.target === document.getElementById('paymentModal')) document.getElementById('paymentModal').style.display = 'none'; if (e.target === document.getElementById('galleryModal')) document.getElementById('galleryModal').style.display = 'none'; };
+        loadData(); checkSession(); renderPremiumCars(); renderSecondHandCarsForPublic(); applyWebsiteSettings(); applyLanguage(); document.getElementById('reviewsContainer').innerHTML = reviews.map(r => `<div class="testimonial"><i class="fas fa-quote-left"></i><p>${r.comment}</p><div class="rating">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div><strong>- ${r.name}</strong></div>`).join('');
+        window.deletePremiumCar = deletePremiumCar; window.deleteSecondCar = deleteSecondCar; window.toggleSold = toggleSold; window.deleteTransaction = deleteTransaction; window.deleteSell = deleteSell; window.deleteNewsletter = deleteNewsletter; window.deleteMessage = deleteMessage; window.deleteReview = deleteReview; window.deleteAppointment = deleteAppointment; window.deleteFinancingApp = deleteFinancingApp; window.setReplyId = (id) => { document.getElementById('replyMsgId').value = id; document.getElementById('replyText').focus(); };
+    </script>
+</body>
+</html>
